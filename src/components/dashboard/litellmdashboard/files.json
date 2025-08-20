@@ -1,0 +1,447 @@
+{
+    "results": [
+        {
+            "date": "2025-06-01",
+            "metrics": {
+                "spend": 0.0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "total_tokens": 0,
+                "successful_requests": 0,
+                "failed_requests": 0,
+                "api_requests": 0
+            },
+            "breakdown": {
+                "models": {},
+                "providers": {},
+                "agents": {},
+                "entities": {}
+            }
+        },
+        {
+            "date": "2025-06-03",
+            "metrics": {
+                "spend": 0.01908,
+                "prompt_tokens": 120,
+                "completion_tokens": 2355,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "total_tokens": 2475,
+                "successful_requests": 9,
+                "failed_requests": 1,
+                "api_requests": 10
+            },
+            "breakdown": {
+                "models": {
+                    "gpt-3.5-turbo": {
+                        "metrics": {
+                            "spend": 0.0,
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 0,
+                            "successful_requests": 0,
+                            "failed_requests": 1,
+                            "api_requests": 1
+                        },
+                        "metadata": {}
+                    },
+                    "gpt-4.1": {
+                        "metrics": {
+                            "spend": 0.01908,
+                            "prompt_tokens": 120,
+                            "completion_tokens": 2355,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 2475,
+                            "successful_requests": 9,
+                            "failed_requests": 0,
+                            "api_requests": 9
+                        },
+                        "metadata": {}
+                    }
+                },
+                "providers": {
+                    "N/A": {
+                        "metrics": {
+                            "spend": 0.0037839999999999996,
+                            "prompt_tokens": 16,
+                            "completion_tokens": 469,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 485,
+                            "successful_requests": 1,
+                            "failed_requests": 1,
+                            "api_requests": 2
+                        },
+                        "metadata": {}
+                    },
+                    "openai": {
+                        "metrics": {
+                            "spend": 0.015296,
+                            "prompt_tokens": 104,
+                            "completion_tokens": 1886,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 1990,
+                            "successful_requests": 8,
+                            "failed_requests": 0,
+                            "api_requests": 8
+                        },
+                        "metadata": {}
+                    }
+                },
+                "agents": {
+                    "": {
+                        "metrics": {
+                            "spend": 0.0,
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 0,
+                            "successful_requests": 0,
+                            "failed_requests": 1,
+                            "api_requests": 1
+                        },
+                        "metadata": {}
+                    },
+                    "234234": {
+                        "metrics": {
+                            "spend": 0.01584,
+                            "prompt_tokens": 64,
+                            "completion_tokens": 1964,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 2028,
+                            "successful_requests": 4,
+                            "failed_requests": 0,
+                            "api_requests": 4
+                        },
+                        "metadata": {}
+                    },
+                    "23423456": {
+                        "metrics": {
+                            "spend": 0.0032399999999999994,
+                            "prompt_tokens": 56,
+                            "completion_tokens": 391,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 447,
+                            "successful_requests": 5,
+                            "failed_requests": 0,
+                            "api_requests": 5
+                        },
+                        "metadata": {}
+                    }
+                },
+                "entities": {
+                    "sdfsd": {
+                        "metrics": {
+                            "spend": 0.01908,
+                            "prompt_tokens": 120,
+                            "completion_tokens": 2355,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 2475,
+                            "successful_requests": 9,
+                            "failed_requests": 0,
+                            "api_requests": 9
+                        },
+                        "metadata": {}
+                    }
+                }
+            }
+        },
+        {
+            "date": "2025-06-04",
+            "metrics": {
+                "spend": 0.0048375,
+                "prompt_tokens": 78,
+                "completion_tokens": 1106,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "total_tokens": 1184,
+                "successful_requests": 9,
+                "failed_requests": 6,
+                "api_requests": 15
+            },
+            "breakdown": {
+                "models": {
+                    "gpt-4o": {
+                        "metrics": {
+                            "spend": 0.0031075000000000005,
+                            "prompt_tokens": 11,
+                            "completion_tokens": 308,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 319,
+                            "successful_requests": 1,
+                            "failed_requests": 0,
+                            "api_requests": 1
+                        },
+                        "metadata": {}
+                    },
+                    "gpt-4o123": {
+                        "metrics": {
+                            "spend": 0.0,
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 0,
+                            "successful_requests": 6,
+                            "failed_requests": 6,
+                            "api_requests": 12
+                        },
+                        "metadata": {}
+                    },
+                    "llama3.2": {
+                        "metrics": {
+                            "spend": 0.00173,
+                            "prompt_tokens": 67,
+                            "completion_tokens": 798,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 865,
+                            "successful_requests": 2,
+                            "failed_requests": 0,
+                            "api_requests": 2
+                        },
+                        "metadata": {}
+                    }
+                },
+                "providers": {
+                    "openai": {
+                        "metrics": {
+                            "spend": 0.0031075000000000005,
+                            "prompt_tokens": 11,
+                            "completion_tokens": 308,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 319,
+                            "successful_requests": 1,
+                            "failed_requests": 0,
+                            "api_requests": 1
+                        },
+                        "metadata": {}
+                    },
+                    "N/A": {
+                        "metrics": {
+                            "spend": 0.00173,
+                            "prompt_tokens": 67,
+                            "completion_tokens": 798,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 865,
+                            "successful_requests": 8,
+                            "failed_requests": 6,
+                            "api_requests": 14
+                        },
+                        "metadata": {}
+                    }
+                },
+                "agents": {
+                    "23423456": {
+                        "metrics": {
+                            "spend": 0.0048375,
+                            "prompt_tokens": 78,
+                            "completion_tokens": 1106,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 1184,
+                            "successful_requests": 9,
+                            "failed_requests": 0,
+                            "api_requests": 9
+                        },
+                        "metadata": {}
+                    },
+                    "": {
+                        "metrics": {
+                            "spend": 0.0,
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 0,
+                            "successful_requests": 0,
+                            "failed_requests": 6,
+                            "api_requests": 6
+                        },
+                        "metadata": {}
+                    }
+                },
+                "entities": {
+                    "sdfsd": {
+                        "metrics": {
+                            "spend": 0.0048375,
+                            "prompt_tokens": 78,
+                            "completion_tokens": 1106,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 1184,
+                            "successful_requests": 9,
+                            "failed_requests": 0,
+                            "api_requests": 9
+                        },
+                        "metadata": {}
+                    }
+                }
+            }
+        },
+        {
+            "date": "2025-06-05",
+            "metrics": {
+                "spend": 0.000176,
+                "prompt_tokens": 35,
+                "completion_tokens": 53,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "total_tokens": 88,
+                "successful_requests": 8,
+                "failed_requests": 6,
+                "api_requests": 14
+            },
+            "breakdown": {
+                "models": {
+                    "llama-v3p1-8b-instruct": {
+                        "metrics": {
+                            "spend": 0.0,
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 0,
+                            "successful_requests": 2,
+                            "failed_requests": 2,
+                            "api_requests": 4
+                        },
+                        "metadata": {}
+                    },
+                    "accounts/fireworks/models/llama-v3p1-8b-instruct": {
+                        "metrics": {
+                            "spend": 0.000176,
+                            "prompt_tokens": 35,
+                            "completion_tokens": 53,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 88,
+                            "successful_requests": 4,
+                            "failed_requests": 2,
+                            "api_requests": 6
+                        },
+                        "metadata": {}
+                    },
+                    "llama3.1:8b": {
+                        "metrics": {
+                            "spend": 0.0,
+                            "prompt_tokens": 0,
+                            "completion_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 0,
+                            "successful_requests": 2,
+                            "failed_requests": 2,
+                            "api_requests": 4
+                        },
+                        "metadata": {}
+                    }
+                },
+                "providers": {
+                    "N/A": {
+                        "metrics": {
+                            "spend": 0.000176,
+                            "prompt_tokens": 35,
+                            "completion_tokens": 53,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 88,
+                            "successful_requests": 8,
+                            "failed_requests": 6,
+                            "api_requests": 14
+                        },
+                        "metadata": {}
+                    }
+                },
+                "agents": {
+                    "": {
+                        "metrics": {
+                            "spend": 5.2e-05,
+                            "prompt_tokens": 18,
+                            "completion_tokens": 8,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 26,
+                            "successful_requests": 1,
+                            "failed_requests": 6,
+                            "api_requests": 7
+                        },
+                        "metadata": {}
+                    },
+                    "23423456": {
+                        "metrics": {
+                            "spend": 0.000124,
+                            "prompt_tokens": 17,
+                            "completion_tokens": 45,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 62,
+                            "successful_requests": 7,
+                            "failed_requests": 0,
+                            "api_requests": 7
+                        },
+                        "metadata": {}
+                    }
+                },
+                "entities": {
+                    "sdfsd": {
+                        "metrics": {
+                            "spend": 0.000124,
+                            "prompt_tokens": 17,
+                            "completion_tokens": 45,
+                            "cache_read_input_tokens": 0,
+                            "cache_creation_input_tokens": 0,
+                            "total_tokens": 62,
+                            "successful_requests": 7,
+                            "failed_requests": 0,
+                            "api_requests": 7
+                        },
+                        "metadata": {}
+                    }
+                }
+            }
+        },
+        {
+            "date": "2025-06-08",
+            "metrics": {
+                "spend": 0.0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_input_tokens": 0,
+                "cache_creation_input_tokens": 0,
+                "total_tokens": 0,
+                "successful_requests": 0,
+                "failed_requests": 0,
+                "api_requests": 0
+            },
+            "breakdown": {
+                "models": {},
+                "providers": {},
+                "agents": {},
+                "entities": {}
+            }
+        }
+    ],
+    "metadata": {
+        "total_spend": 0.0240935,
+        "total_prompt_tokens": 233,
+        "total_completion_tokens": 3514,
+        "total_tokens": 3747,
+        "total_successful_requests": 26,
+        "total_failed_requests": 13,
+        "total_api_requests": 39
+    }
+}
