@@ -51,6 +51,7 @@ const Body: React.FC = () => {
     agent: false,
     method: false,
   });
+  const [agentName, setAgentName] = useState<string>("");
 
   const agentRef = useRef<HTMLDivElement | null>(null);
   const methodRef = useRef<HTMLDivElement | null>(null);
@@ -67,8 +68,8 @@ const Body: React.FC = () => {
                 ?.map((route: any) => {
                   const backend = route.backends?.[0];
                   const pathPrefix = route.matches?.[0]?.path?.pathPrefix;
-                  const app_id = backend.app_id;
-                  if (backend?.name && pathPrefix) return { name: backend.name, pathPrefix, app_id };
+                  // const app_id = backend.app_id;
+                  if (backend && pathPrefix) return { name: backend.host.match(/^([^.]+)\./)[1].replace(/^\w/, (c:any) => c.toUpperCase()), pathPrefix };
                   return null;
                 })
                 .filter(Boolean)
@@ -122,6 +123,15 @@ const Body: React.FC = () => {
 
   const handleRemoveHeader = (index: number) => {
     setCustomHeaders((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const handleUpdateHeader = (index: number) => {
+    setCustomHeaders((prev) =>
+      prev.map((h, i) => {
+        if (i !== index) return h;
+        return { ...h, isDirty: false, originalKey: h.key, originalValue: h.value };
+      })
+    );
   };
 
   const sendToAgent = async () => {
@@ -233,7 +243,7 @@ const Body: React.FC = () => {
                     backends: [
                       {
                         host: agent.hostWithPort,
-                        name: agent.name,
+                        // name: agent.name,
                       },
                     ],
                     matches: [
@@ -365,9 +375,9 @@ const Body: React.FC = () => {
                   className="absolute z-10 bg-white dark:bg-gray-700 border mt-1 w-full rounded shadow max-h-48 overflow-y-auto overflow-x-hidden"
                   style={{ scrollbarGutter: "stable" }}
                 >
-                  {agents.map((a) => (
+                  {agents.map((a,id) => (
                     <div
-                      key={a.name}
+                      key={id}
                       className="p-2 hover:bg-blue-100 dark:hover:bg-gray-600 cursor-pointer"
                       onClick={() => {
                         setAgent(a);
@@ -448,8 +458,8 @@ const Body: React.FC = () => {
               <input
                 type="text"
                 className="text-sm text-gray-700 dark:text-gray-300 border p-2 rounded"
-                value={agent}
-                onChange={e => setAgent(e.target.value)}
+                value={agentName}
+                onChange={e => setAgentName(e.target.value)}
                 placeholder="Enter agent name"
               />
             </div>
@@ -458,7 +468,7 @@ const Body: React.FC = () => {
               <input
                 type="text"
                 className="text-sm text-gray-700 dark:text-gray-300 border p-2 rounded"
-                value={agents.find(a => a === agent) ? agent : ""}
+                value={agent?.app_id || ""}
                 onChange={() => { }}
                 placeholder="Agent ID (auto or manual)"
                 disabled

@@ -9,7 +9,7 @@ type Condition = {
   finalField?: string;
   operator?: string;
   value?: string;
-  limit?: number; // NEW for rate_limit
+  limit?: string; // Changed to string to match input value
   per?: "second" | "minute" | "hour"; // NEW for rate_limit
 
 };
@@ -30,11 +30,11 @@ type Policy = {
 };
 
 const generateRego = (rules: Rule[]) => {
-  if (rules.length === 0) return [];
+  if (rules.length === 0) return "";
 
   const blocks: string[] = [];
 
-  // 🔎 Find global user.id field_match across all rules
+  //  Find global user.id field_match across all rules
   let globalUserId: string | null = null;
   for (const rule of rules) {
     const userMatch = rule.conditions.find(
@@ -44,7 +44,7 @@ const generateRego = (rules: Rule[]) => {
         c.subField === "user" &&
         c.finalField === "id"
     );
-    if (userMatch) {
+    if (userMatch && userMatch.value) {
       globalUserId = userMatch.value;
       break;
     }
@@ -297,7 +297,13 @@ const ListOfPoliciesTab = ({
       ...prev,
       {
         id: Date.now(),
-        conditions: [{ id: Date.now(), field: "", operator: "", value: "" }],
+        conditions: [{
+          id: Date.now(),
+          type: "field_match",
+          field: "",
+          operator: "",
+          value: ""
+        }],
       },
     ]);
   };
@@ -333,7 +339,7 @@ const ListOfPoliciesTab = ({
     );
   };
 
-  const updateCondition = (ruleId: number, condId: number, key: string, value: string) => {
+  const updateCondition = (ruleId: number, condId: number, key: string, value: string | number) => {
     setRules((prev) =>
       prev.map((rule) =>
         rule.id === ruleId
@@ -373,37 +379,31 @@ const ListOfPoliciesTab = ({
             No policies available. Create your first policy to get started.
           </div>
         ) : (
-          policies.map((policy) => (
-            <div
-              key={policy.id}
-              className="border border-zinc-200 dark:border-zinc-700 p-4 rounded-md bg-white dark:bg-zinc-900 flex justify-between items-start"
-            >
-              <div>
-                <h3 className="text-md font-semibold text-zinc-900 dark:text-zinc-100">{policy.name}</h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">{policy.description}</p>
-                <div className="flex items-center gap-2 mt-2">
-                  {/* <span className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold ${
-                    policy.enabled 
-                      ? 'bg-emerald-100 text-emerald-700 ring-emerald-600/20' 
-                      : 'bg-gray-100 text-gray-700 ring-gray-600/20'
-                  }`}>
-                    {policy.enabled ? 'Enabled' : 'Disabled'}
-                  </span> */}
-                </div>
-              </div>
-              <button
-                onClick={() => handleEditPolicy(policy)}
-                className="text-sm text-indigo-600 hover:underline"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {policies.map((policy) => (
+              <div
+                key={policy.id}
+                className="border border-zinc-200 dark:border-zinc-700 p-4 rounded-md bg-white dark:bg-zinc-900 flex flex-col justify-between"
               >
-                ✏️ Edit
-              </button>
-            </div>
-          ))
+                <div>
+                  <h3 className="text-md font-semibold text-zinc-900 dark:text-zinc-100">{policy.name}</h3>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">{policy.description}</p>
+                </div>
+                <button
+                  onClick={() => handleEditPolicy(policy)}
+                  className="mt-2 text-sm text-indigo-600 hover:underline self-start"
+                >
+                  ✏️ Edit
+                </button>
+              </div>
+            ))}
+          </div>
         )}
       </div>
 
+      {/* Modal Responsiveness */}
       <Dialog open={isModalOpen} onClose={() => { setIsModalOpen(false); resetForm(); }} className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-        <Dialog.Panel className="bg-white dark:bg-zinc-900 rounded-lg p-6 w-full max-w-4xl shadow-lg max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Dialog.Panel className="bg-white dark:bg-zinc-900 rounded-lg p-6 w-full max-h-[90vh] md:h-auto max-w-4xl shadow-lg overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <Dialog.Title className="text-lg font-semibold mb-4 text-zinc-900 dark:text-white">
               {isEditMode ? "Edit Policy" : "Create New Policy"}
@@ -556,7 +556,7 @@ const ListOfPoliciesTab = ({
                             className="border p-2 rounded w-full"
                             placeholder="Limit (e.g. 10)"
                             value={cond.limit ?? ""}
-                            onChange={(e) => updateCondition(rule.id, cond.id, "limit", Number(e.target.value))}
+                            onChange={(e) => updateCondition(rule.id, cond.id, "limit", e.target.value)}
                           />
                           <select
                             className="border p-2 rounded w-full"

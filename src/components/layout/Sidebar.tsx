@@ -65,7 +65,7 @@ const navItems: NavItem[] = [
     betaMode: true,
   },
   { path: "/providers", icon: <Cloud size={20} />, label: "Providers" },
-  { path: "/playground", icon: <Crown size={20} />, label: "Agentgateway",
+  { path: "/playground", icon: <Crown size={20} />, label: "Agent Gateway",
 children: [
       {
         path: "/playground",

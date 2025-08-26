@@ -29,7 +29,7 @@ const FieldMatchComponent = ({
     ruleIndex,
     onRuleChange,
     onRuleDelete,
-    onAddCondition,
+    // onAddCondition,
     onConditionChange,
     onConditionDelete,
     onConditionClick,
@@ -67,7 +67,7 @@ const FieldMatchComponent = ({
                     <>
                         <div className="text-sm font-medium ml-2 ">Effect:</div>
                         <select
-                            className="border rounded p-1 text-sm "
+                            className="border rounded p-1 text-sm w-1/4"
                             value={rule.effect}
                             onChange={e => onRuleChange(ruleIndex, { ...rule, effect: e.target.value })}
                         >
@@ -235,30 +235,36 @@ const FieldMatchComponent = ({
                             />
                         )}
 
-                        <button
+                        {/* <button
                             className="text-red-500"
-                            onClick={e => { e.stopPropagation(); onConditionDelete(ruleIndex, condIdx); }}
+                            onClick={e => {
+                                e.stopPropagation();
+                                onRuleDelete(ruleIndex); // delete entire rule
+                            }}
                             type="button"
                         >
                             <Trash2Icon size={16} />
-                        </button>
+                        </button> */}
+
                     </div>
                 );
             })}
 
-            {rule.type === 'field_match' && (
+            {/* {rule.type === 'field_match' && (
                 <button onClick={onAddCondition} className="mb-4 px-3 py-2 bg-indigo-100 text-indigo-800 rounded hover:bg-indigo-200">
                     + Add New Condition
                 </button>
-            )}
+            )} */}
 
-            <button
-                className="absolute top-2 right-2 text-red-500"
-                onClick={() => onRuleDelete(ruleIndex)}
-                type="button"
-            >
-                <Trash2Icon size={16} />
-            </button>
+            <div className="flex justify-end mt-2">
+                <button
+                    className="text-red-500 flex items-center gap-1 text-sm"
+                    onClick={() => onRuleDelete(ruleIndex)}
+                    type="button"
+                >
+                    <Trash2Icon size={16} /> Delete Rule
+                </button>
+            </div>
         </div>
     );
 };
@@ -498,11 +504,11 @@ const AgentPolicyPage: React.FC = () => {
         setNewPolicy({ ...newPolicy, rules: updatedRules });
     };
 
-    const handleAddCondition = (ruleIdx: number) => {
-        const updatedRules = [...newPolicy.rules];
-        updatedRules[ruleIdx].conditions.push({ id: `${Date.now()}-${Math.random()}`, field: '', operator: '', value: '' });
-        setNewPolicy({ ...newPolicy, rules: updatedRules });
-    };
+    // const handleAddCondition = (ruleIdx: number) => {
+    //     const updatedRules = [...newPolicy.rules];
+    //     updatedRules[ruleIdx].conditions.push({ id: `${Date.now()}-${Math.random()}`, field: '', operator: '', value: '' });
+    //     setNewPolicy({ ...newPolicy, rules: updatedRules });
+    // };
 
     const handleConditionChange = (ruleIdx: number, condIdx: number, updatedCond: PolicyCondition) => {
         const updatedRules = [...newPolicy.rules];
@@ -517,9 +523,17 @@ const AgentPolicyPage: React.FC = () => {
     };
 
     const openCreateModal = () => {
+        setNewPolicy({
+            category: "",
+            name: "",
+            description: "",
+            enabled: false,
+            rules: [],
+        });
         setShowModal(true);
         fetchCategories();
     };
+
 
     const handleSavePolicy = async () => {
         if (!newPolicy.name || !newPolicy.description || !newPolicy.category) return;
@@ -708,25 +722,35 @@ const AgentPolicyPage: React.FC = () => {
                             // Show 'Inherited' badge for inherited tenant policies in configured view
                             const isInherited = policy.inherited === true;
                             return (
-                                <div key={policy.id} className="bg-white dark:bg-zinc-900 rounded-2xl p-5 shadow-md transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:shadow-lg cursor-pointer border border-zinc-200 dark:border-zinc-800" style={{ minHeight: 180, paddingBottom: 60 }}>
+                                <div
+                                    key={policy.id}
+                                    className="group relative bg-white dark:bg-zinc-900 rounded-2xl p-5 shadow-md transition-transform duration-300 ease-in-out hover:scale-[1.02] hover:shadow-lg cursor-pointer border border-zinc-200 dark:border-zinc-800"
+                                    style={{ minHeight: 180, paddingBottom: 60 }}
+                                >
                                     <div className="flex items-center gap-2 mb-1">
                                         <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{policy.name}</h3>
-                                        {activeTab === "configured" && isInherited && (
-                                            <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-300 ml-2">Inherited</span>
+                                        {activeTab === "configured" && policy.inherited && (
+                                            <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-300 ml-2">
+                                                Inherited
+                                            </span>
                                         )}
                                     </div>
                                     <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                                        {policy.description?.length > 80 ? `${policy.description.slice(0, 90)}...` : policy.description}
+                                        {policy.description?.length > 80
+                                            ? `${policy.description.slice(0, 90)}...`
+                                            : policy.description}
                                     </p>
+
                                     {activeTab === "list" && (
                                         <button
-                                            className="absolute bottom-4 right-4 bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs font-semibold"
+                                            className="absolute bottom-4 right-4 bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity"
                                             onClick={() => handleEditPolicy(policy)}
                                         >
                                             Edit
                                         </button>
                                     )}
                                 </div>
+
                             );
                         })}
                     </div>
@@ -736,7 +760,7 @@ const AgentPolicyPage: React.FC = () => {
 
             {showModal && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex justify-center items-center">
-                    <div className="bg-white p-6 rounded-xl w-full max-w-4xl shadow-xl relative flex flex-col md:flex-row gap-6">
+                    <div className="bg-white p-6 rounded-xl w-full max-w-4xl shadow-xl relative flex flex-col md:flex-row gap-6 max-h-[90vh] overflow-y-auto">
                         <div className="flex-1 min-w-0">
                             <button
                                 className="absolute top-2 right-2 text-gray-600 hover:text-red-500"
@@ -794,7 +818,7 @@ const AgentPolicyPage: React.FC = () => {
                                             ruleIndex={ruleIdx}
                                             onRuleChange={handleRuleChange}
                                             onRuleDelete={handleRuleDelete}
-                                            onAddCondition={() => handleAddCondition(ruleIdx)}
+                                            // onAddCondition={() => handleAddCondition(ruleIdx)}
                                             onConditionChange={handleConditionChange}
                                             onConditionDelete={handleConditionDelete}
                                         // onConditionClick and selected props removed
